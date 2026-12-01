@@ -72,7 +72,7 @@ li+li{margin-top:3px}
     </p>
     <div class="btns">
       <a href="https://www.linkedin.com/in/timslechten/" target="_blank" rel="noopener">[ linkedin ]</a>
-      <a href="mailto:linkedin@slechten.net">[ e-mail ]</a>
+      <a href="#contact" class="mail" data-u="cv" data-d="slechten.net" data-label="[ e-mail ]">[ e-mail ]</a>
     </div>
   </div>
 </div>
@@ -186,10 +186,10 @@ li+li{margin-top:3px}
   </dl>
 </section>
 
-<section>
+<section id="contact">
   <h2 class="prompt">$ <span class="cmd">contact</span></h2>
   <p style="margin:0">
-    <a href="mailto:tim@slechten.net">tim@slechten.net</a><br>
+    <a href="#contact" class="mail" data-u="cv" data-d="slechten.net">cv [at] slechten [dot] net</a><br>
     <a href="https://www.linkedin.com/in/timslechten/" target="_blank" rel="noopener">linkedin.com/in/timslechten</a>
   </p>
 </section>
@@ -203,6 +203,12 @@ li+li{margin-top:3px}
   if(lang!=='nl'&&lang!=='en'){lang=(navigator.language||'nl').toLowerCase().indexOf('nl')===0?'nl':'en'}
   function set(l){root.setAttribute('data-lang',l);root.lang=l;try{localStorage.setItem('cv-lang',l)}catch(e){}}
   set(lang);
+  var mails=document.querySelectorAll('a.mail');
+  for(var i=0;i<mails.length;i++){
+    var a=mails[i],addr=a.getAttribute('data-u')+'@'+a.getAttribute('data-d');
+    a.href='mailto:'+addr;
+    a.textContent=a.getAttribute('data-label')||addr;
+  }
   btn.addEventListener('click',function(){set(root.getAttribute('data-lang')==='nl'?'en':'nl')});
 })();
 </script>
